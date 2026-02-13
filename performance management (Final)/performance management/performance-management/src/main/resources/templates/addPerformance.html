@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Performance</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #000000;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+        .form-group label {
+            color: #495057;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .form-control {
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+        }
+        .form-control:focus {
+            background-color: #ffffff;
+            border-color: #80bdff;
+            outline: 0;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+        }
+        .form-group img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Add Performance</h1>
+    <form th:action="@{/performance/add}" th:object="${performance}" method="post">
+        <div class="form-group">
+            <label for="id">ID:</label>
+            <input type="text" id="id" th:field="*{id}" class="form-control" required />
+            <div class="text-danger" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></div>
+        </div>
+        <div class="form-group">
+            <label for="reportType">Report Type:</label>
+            <select id="reportType" th:field="*{reportType}" class="form-control" required>
+                <option value="">Select Report Type</option>
+                <option value="monthly">Monthly</option>
+                <option value="yearly">Yearly</option>
+                <option value="half-yearly">Half-Yearly</option>
+            </select>
+            <div class="text-danger" th:if="${#fields.hasErrors('reportType')}" th:errors="*{reportType}"></div>
+        </div>
+        <div class="form-group">
+            <label for="data">Data:</label>
+            <textarea id="data" th:field="*{data}" class="form-control" required></textarea>
+            <div class="text-danger" th:if="${#fields.hasErrors('data')}" th:errors="*{data}"></div>
+        </div>
+        <div class="form-group">
+            <label for="generatedOn">Generated On:</label>
+            <input type="datetime-local" id="generatedOn" th:field="*{generatedOn}" class="form-control" required max="${#dates.format(new java.util.Date(), 'yyyy-MM-dd\'T\'HH:mm')}" />
+            <div class="text-danger" th:if="${#fields.hasErrors('generatedOn')}" th:errors="*{generatedOn}"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.amazonaws.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
